@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>9 Classical Ciphers</span>
+        </div>
+        <h1 class="hero-title">
+            <span class="title-line">Unlock the</span>
+            <span class="title-line highlight">Secrets</span>
+            <span class="title-line">of Cryptography</span>
+        </h1>
+        <p class="hero-subtitle">Experience classical encryption algorithms brought to life with interactive tools, stunning visuals, and real-time transformations.</p>
+        <div class="hero-actions">
+            <a href="#algorithms" class="btn btn-primary">
+                <span>Explore Algorithms</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                </svg>
+            </a>
+            <a href="#about" class="btn btn-secondary">Learn More</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number" data-count="9">0</span>
+                <span class="stat-label">Algorithms</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-count="4">0</span>
+                <span class="stat-label">Categories</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-count="2000">0</span>
+                <span class="stat-label">Years of History</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="cipher-wheel">
+            <div class="wheel-ring outer"></div>
+            <div class="wheel-ring inner"></div>
+            <div class="wheel-center">
+                <span class="center-icon">🔐</span>
+            </div>
+            <div class="orbit orbit-1">
+                <span class="orbit-icon">🔑</span>
+            </div>
+            <div class="orbit orbit-2">
+                <span class="orbit-icon">🛡️</span>
+            </div>
+            <div class="orbit orbit-3">
+                <span class="orbit-icon">📜</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="algorithms" class="algorithms-section">
+    <div class="section-header">
+        <span class="section-tag">The Collection</span>
+        <h2 class="section-title">Cryptographic Algorithms</h2>
+        <p class="section-desc">From ancient substitution ciphers to modern block encryption — explore them all.</p>
+    </div>
+    <div class="algo-grid">
+        {% for algo_id, algo in algorithms.items() %}
+        <a href="{{ url_for('algorithm', algo_id=algo_id) }}" class="algo-card" data-color="{{ algo.color }}">
+            <div class="card-glow"></div>
+            <div class="card-content">
+                <div class="card-icon" style="--card-color: {{ algo.color }}">
+                    <span>{{ algo.icon }}</span>
+                </div>
+                <div class="card-meta">
+                    <span class="card-category">{{ algo.category }}</span>
+                    <span class="card-year">{{ algo.year }}</span>
+                </div>
+                <h3 class="card-title">{{ algo.name }}</h3>
+                <p class="card-desc">{{ algo.description }}</p>
+                <div class="card-footer">
+                    <span class="card-origin">{{ algo.origin }}</span>
+                    <span class="card-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+            <div class="card-shine"></div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="about" class="about-section">
+    <div class="about-grid">
+        <div class="about-visual">
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                {% for algo_id, algo in algorithms.items() %}
+                {% if loop.index <= 5 %}
+                <div class="timeline-item" style="--delay: {{ loop.index * 0.15 }}s">
+                    <div class="timeline-dot" style="--dot-color: {{ algo.color }}"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-year">{{ algo.year }}</span>
+                        <span class="timeline-name">{{ algo.name }}</span>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        <div class="about-content">
+            <span class="section-tag">About</span>
+            <h2 class="section-title">A Journey Through Cryptographic History</h2>
+            <p class="about-text">Cryptography has evolved from simple substitution methods used by Julius Caesar to sophisticated block ciphers that power modern secure communications. This collection showcases the most influential classical ciphers that shaped the field.</p>
+            <div class="about-features">
+                <div class="feature-item">
+                    <div class="feature-icon" style="--feature-color: #ff6b6b;">🔓</div>
+                    <div class="feature-info">
+                        <h4>Encode & Decode</h4>
+                        <p>Real-time encryption and decryption</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="--feature-color: #4ecdc4;">⚡</div>
+                    <div class="feature-info">
+                        <h4>Interactive</h4>
+                        <p>Live transformations as you type</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon" style="--feature-color: #feca57;">📚</div>
+                    <div class="feature-info">
+                        <h4>Educational</h4>
+                        <p>Learn how each cipher works</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="categories-section">
+    <div class="section-header">
+        <span class="section-tag">Categories</span>
+        <h2 class="section-title">Cipher Classification</h2>
+    </div>
+    <div class="categories-grid">
+        <div class="category-card" data-category="substitution">
+            <div class="category-icon">🔤</div>
+            <h3>Substitution</h3>
+            <p>Replace letters with other letters</p>
+            <span class="category-count">3 ciphers</span>
+        </div>
+        <div class="category-card" data-category="polygraphic">
+            <div class="category-icon">📐</div>
+            <h3>Polygraphic</h3>
+            <p>Encrypt groups of letters</p>
+            <span class="category-count">2 ciphers</span>
+        </div>
+        <div class="category-card" data-category="transposition">
+            <div class="category-icon">🔀</div>
+            <h3>Transposition</h3>
+            <p>Rearrange letter positions</p>
+            <span class="category-count">2 ciphers</span>
+        </div>
+        <div class="category-card" data-category="block">
+            <div class="category-icon">🧱</div>
+            <h3>Block Cipher</h3>
+            <p>Encrypt fixed-size blocks</p>
+            <span class="category-count">1 cipher</span>
+        </div>
+    </div>
+</section>
+{% endblock %}

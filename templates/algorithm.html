@@ -1,0 +1,367 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ algo.name }} - CryptoVault{% endblock %}
+
+{% block content %}
+<section class="algo-hero" style="--algo-color: {{ algo.color }}">
+    <div class="algo-hero-bg">
+        <div class="algo-hero-pattern"></div>
+    </div>
+    <div class="algo-hero-content">
+        <a href="{{ url_for('index') }}" class="back-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span>Back to Algorithms</span>
+        </a>
+        <div class="algo-hero-header">
+            <div class="algo-hero-icon" style="--algo-color: {{ algo.color }}">
+                <span>{{ algo.icon }}</span>
+            </div>
+            <div class="algo-hero-meta">
+                <span class="algo-category">{{ algo.category }}</span>
+                <h1 class="algo-hero-title">{{ algo.name }}</h1>
+                <div class="algo-hero-tags">
+                    <span class="algo-tag">{{ algo.origin }}</span>
+                    <span class="algo-tag">{{ algo.year }}</span>
+                </div>
+            </div>
+        </div>
+        <p class="algo-hero-desc">{{ algo.description }}</p>
+    </div>
+</section>
+
+<section class="cipher-workspace">
+    <div class="workspace-header">
+        <h2 class="workspace-title">Cipher Workspace</h2>
+        <p class="workspace-subtitle">Type your message and watch it transform in real-time</p>
+    </div>
+    
+    <div class="cipher-tool">
+        <div class="tool-sidebar">
+            <div class="mode-selector">
+                <label class="mode-label">Operation Mode</label>
+                <div class="mode-toggle">
+                    <button class="mode-btn active" data-mode="encode">
+                        <span class="mode-icon">🔒</span>
+                        <span>Encrypt</span>
+                    </button>
+                    <button class="mode-btn" data-mode="decode">
+                        <span class="mode-icon">🔓</span>
+                        <span>Decrypt</span>
+                    </button>
+                </div>
+            </div>
+            
+            {% if algo.has_key %}
+            <div class="key-input-group">
+                <label for="key-input" class="key-label">{{ algo.key_label }}</label>
+                <input type="{{ algo.key_type }}" id="key-input" class="key-input" 
+                       value="{{ algo.default_key }}" placeholder="Enter key...">
+            </div>
+            {% endif %}
+            
+            <div class="tool-actions">
+                <button class="action-btn secondary" id="clear-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                    </svg>
+                    Clear
+                </button>
+                <button class="action-btn primary" id="swap-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 16V4M7 4L3 8M7 4l4 4M17 8v12m0-12l4 4m-4-4l-4 4"/>
+                    </svg>
+                    Swap
+                </button>
+            </div>
+        </div>
+        
+        <div class="tool-main">
+            <div class="io-panel">
+                <div class="input-area">
+                    <label class="io-label">
+                        <span class="io-icon">✏️</span>
+                        <span id="input-label">Plaintext</span>
+                    </label>
+                    <textarea id="input-text" class="io-textarea" placeholder="Enter your message here..."></textarea>
+                    <div class="io-stats">
+                        <span id="input-stats">0 characters</span>
+                    </div>
+                </div>
+                
+                <div class="transform-arrow">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-icon" style="--algo-color: {{ algo.color }}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                    <div class="arrow-particles"></div>
+                </div>
+                
+                <div class="output-area">
+                    <label class="io-label">
+                        <span class="io-icon">🔐</span>
+                        <span id="output-label">Ciphertext</span>
+                    </label>
+                    <textarea id="output-text" class="io-textarea output" readonly placeholder="Result will appear here..."></textarea>
+                    <div class="io-stats">
+                        <span id="output-stats">0 characters</span>
+                        <button class="copy-btn" id="copy-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                            </svg>
+                            Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="algo-info">
+    <div class="info-tabs">
+        <button class="tab-btn active" data-tab="how">How It Works</button>
+        <button class="tab-btn" data-tab="history">History</button>
+        <button class="tab-btn" data-tab="example">Example</button>
+    </div>
+    
+    <div class="tab-content active" id="tab-how">
+        <div class="info-card">
+            <h3>Algorithm Process</h3>
+            <div class="process-steps">
+                {% if algo_id == 'caesar' %}
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">1</div>
+                    <div class="step-content">
+                        <h4>Shift Selection</h4>
+                        <p>Choose a shift value (key) that determines how many positions each letter will be moved.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">2</div>
+                    <div class="step-content">
+                        <h4>Letter Transformation</h4>
+                        <p>Each letter in the plaintext is shifted by the key value through the alphabet.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">3</div>
+                    <div class="step-content">
+                        <h4>Ciphertext Output</h4>
+                        <p>The shifted letters form the encrypted message that can be reversed with the same key.</p>
+                    </div>
+                </div>
+                {% elif algo_id == 'monoalphabetic' %}
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">1</div>
+                    <div class="step-content">
+                        <h4>Alphabet Mapping</h4>
+                        <p>A fixed shuffled alphabet is created, mapping each letter to another letter.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">2</div>
+                    <div class="step-content">
+                        <h4>Character Substitution</h4>
+                        <p>Each character in the plaintext is replaced by its mapped counterpart.</p>
+                    </div>
+                </div>
+                {% elif algo_id == 'playfair' %}
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">1</div>
+                    <div class="step-content">
+                        <h4>5x5 Matrix Construction</h4>
+                        <p>Build a 5x5 grid using the keyword (combining I/J into one cell).</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">2</div>
+                    <div class="step-content">
+                        <h4>Digraph Preparation</h4>
+                        <p>Split plaintext into pairs, inserting 'X' between duplicate letters.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">3</div>
+                    <div class="step-content">
+                        <h4>Matrix Rules</h4>
+                        <p>Apply row, column, or rectangle rules based on letter positions in the grid.</p>
+                    </div>
+                </div>
+                {% elif algo_id == 'hill' %}
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">1</div>
+                    <div class="step-content">
+                        <h4>Key Matrix</h4>
+                        <p>Convert the key into an invertible square matrix of numbers.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">2</div>
+                    <div class="step-content">
+                        <h4>Vector Multiplication</h4>
+                        <p>Split plaintext into vectors and multiply by the key matrix modulo 26.</p>
+                    </div>
+                </div>
+                {% elif algo_id == 'vigenere' %}
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">1</div>
+                    <div class="step-content">
+                        <h4>Key Extension</h4>
+                        <p>Repeat the keyword to match the length of the plaintext message.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">2</div>
+                    <div class="step-content">
+                        <h4>Polyalphabetic Shift</h4>
+                        <p>Each letter is shifted by a different amount based on the corresponding key letter.</p>
+                    </div>
+                </div>
+                {% elif algo_id == 'autokey' %}
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">1</div>
+                    <div class="step-content">
+                        <h4>Auto-Key Generation</h4>
+                        <p>Start with a keyword, then append the plaintext itself as the key.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">2</div>
+                    <div class="step-content">
+                        <h4>Dynamic Shifting</h4>
+                        <p>Each letter is shifted using the dynamically growing key material.</p>
+                    </div>
+                </div>
+                {% elif algo_id == 'railfence' %}
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">1</div>
+                    <div class="step-content">
+                        <h4>Zigzag Writing</h4>
+                        <p>Write the message in a zigzag pattern down and up imaginary rails.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">2</div>
+                    <div class="step-content">
+                        <h4>Row Reading</h4>
+                        <p>Read off the message row by row to produce the ciphertext.</p>
+                    </div>
+                </div>
+                {% elif algo_id == 'rowtransposition' %}
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">1</div>
+                    <div class="step-content">
+                        <h4>Columnar Grid</h4>
+                        <p>Write plaintext into rows of a grid with width equal to key length.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">2</div>
+                    <div class="step-content">
+                        <h4>Column Reordering</h4>
+                        <p>Reorder columns based on the sorted key values and read columns top-to-bottom.</p>
+                    </div>
+                </div>
+                {% elif algo_id == 'des' %}
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">1</div>
+                    <div class="step-content">
+                        <h4>Initial Permutation</h4>
+                        <p>Rearrange the 64-bit plaintext block according to the IP table.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">2</div>
+                    <div class="step-content">
+                        <h4>16 Feistel Rounds</h4>
+                        <p>Apply 16 rounds of expansion, substitution (S-boxes), and permutation.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num" style="--step-color: {{ algo.color }}">3</div>
+                    <div class="step-content">
+                        <h4>Final Permutation</h4>
+                        <p>Apply the inverse initial permutation to produce the 64-bit ciphertext.</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="tab-content" id="tab-history">
+        <div class="info-card">
+            <h3>Historical Context</h3>
+            <div class="history-content">
+                <div class="history-timeline">
+                    <div class="history-point active">
+                        <span class="history-dot" style="--history-color: {{ algo.color }}"></span>
+                        <div class="history-info">
+                            <span class="history-year">{{ algo.year }}</span>
+                            <p class="history-text">{{ algo.name }} originated in {{ algo.origin }} during this period, representing a significant advancement in cryptographic techniques.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="history-fact">
+                    <span class="fact-icon">💡</span>
+                    <p class="fact-text">{{ algo.description }} This cipher demonstrates the evolution from simple to more complex encryption methods.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tab-content" id="tab-example">
+        <div class="info-card">
+            <h3>Live Example</h3>
+            <div class="example-box">
+                <div class="example-item">
+                    <span class="example-label">Input:</span>
+                    <code class="example-code">HELLO WORLD</code>
+                </div>
+                <div class="example-arrow">↓</div>
+                {% if algo.has_key %}
+                <div class="example-item">
+                    <span class="example-label">Key:</span>
+                    <code class="example-code">{{ algo.default_key }}</code>
+                </div>
+                <div class="example-arrow">↓</div>
+                {% endif %}
+                <div class="example-item">
+                    <span class="example-label">Output:</span>
+                    <code class="example-code" id="example-output">Try it in the workspace above!</code>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="related-algos">
+    <div class="section-header">
+        <span class="section-tag">Explore More</span>
+        <h2 class="section-title">Related Algorithms</h2>
+    </div>
+    <div class="related-grid">
+        {% for rid, ralgo in algorithms.items() %}
+        {% if rid != algo_id and ralgo.category == algo.category %}
+        <a href="{{ url_for('algorithm', algo_id=rid) }}" class="related-card" style="--related-color: {{ ralgo.color }}">
+            <span class="related-icon">{{ ralgo.icon }}</span>
+            <span class="related-name">{{ ralgo.name }}</span>
+        </a>
+        {% endif %}
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+window.ALGO_ID = '{{ algo_id }}';
+window.ALGO_COLOR = '{{ algo.color }}';
+</script>
+<script src="{{ url_for('static', filename='js/cipher.js') }}"></script>
+{% endblock %}
